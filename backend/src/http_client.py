@@ -14,13 +14,13 @@ class HTTPClient:
 
 
 class CMCHTTPClient(HTTPClient):
-    @alru_cache
+    @alru_cache(ttl=60)
     async def get_listings(self):
         async with self._session.get("/v1/cryptocurrency/listings/latest") as resp:
             result = await resp.json()
             return result["data"]
 
-    @alru_cache
+    @alru_cache(ttl=60)
     async def get_currency(self, currency_id: int):
         async with self._session.get(
             "/v2/cryptocurrency/quotes/latest",
